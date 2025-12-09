@@ -49,3 +49,43 @@ SWING_DURATION = 15
 
 # 发球线距离中网的距离 (像素)
 SERVICE_LINE_DIST = 160
+
+# --- 菜单系统配置 ---
+BUTTON_WIDTH = 300
+BUTTON_HEIGHT = 60
+BUTTON_COLOR = (70, 130, 180)
+BUTTON_HOVER_COLOR = (100, 160, 220)
+BUTTON_TEXT_COLOR = WHITE
+
+# 难度设置
+DIFFICULTY_EASY = "简单"
+DIFFICULTY_NORMAL = "普通"
+DIFFICULTY_HARD = "困难"
+
+# 不同难度的参数
+DIFFICULTY_SETTINGS = {
+    DIFFICULTY_EASY: {
+        "hit_speed_x": 10,
+        "hit_speed_y": -12,
+        "serve_speed_x": 8,
+        "serve_speed_y": -8,
+        "win_score": 7
+    },
+    DIFFICULTY_NORMAL: {
+        "hit_speed_x": 14,
+        "hit_speed_y": -16,
+        "serve_speed_x": 11,
+        "serve_speed_y": -10,
+        "win_score": 11
+    },
+    DIFFICULTY_HARD: {
+        "hit_speed_x": 18,
+        "hit_speed_y": -20,
+        "serve_speed_x": 14,
+        "serve_speed_y": -13,
+        "win_score": 15
+    }
+}
+
+# 默认难度
+DEFAULT_DIFFICULTY = DIFFICULTY_NORMAL

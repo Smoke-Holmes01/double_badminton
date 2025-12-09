@@ -76,6 +76,23 @@ class StickmanPlayer(pygame.sprite.Sprite):
         if not self.is_swinging:
             self.is_swinging = True
             self.swing_timer = SWING_DURATION
+    
+    def check_hit(self, ball):
+        """检查是否击中球，并返回是否击中"""
+        if self.is_swinging and self.hitbox.colliderect(ball.rect):
+            # 根据球的位置给一个向对方场地的速度
+            if self.is_left_side:
+                ball.vel_x = ball.hit_speed_x
+            else:
+                ball.vel_x = -ball.hit_speed_x
+            
+            # 根据球相对玩家的位置调整Y方向速度
+            offset_y = (ball.rect.centery - self.rect.centery) / 5
+            ball.vel_y = ball.hit_speed_y + offset_y
+            
+            self.is_swinging = False  # 击中后立即停止挥拍状态
+            return True
+        return False
 
     def draw(self, surface):
         # 绘制火柴人 (相对于 self.rect 的位置)
@@ -134,6 +151,12 @@ class Shuttlecock(pygame.sprite.Sprite):
         self.vel_x = 0
         self.vel_y = 0
         self.angle = 0  # 用于旋转绘图
+        
+        # 击球速度（可根据难度调整）
+        self.hit_speed_x = HIT_SPEED_X
+        self.hit_speed_y = HIT_SPEED_Y
+        self.serve_speed_x = SERVE_SPEED_X
+        self.serve_speed_y = SERVE_SPEED_Y
 
     def reset_for_serve(self, server_player):
         # 发球时球跟随玩家手里

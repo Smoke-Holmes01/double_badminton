@@ -1,4 +1,14 @@
-# 🏸 Stickman Badminton Pro (Python 双人火柴人羽毛球)
+# 🏸 Stickman Badminton Pro (Python 双人火柴人羽毛球) v2.0
+
+
+## 🆕 v2.0 新功能
+
+- 🎯 **专业菜单系统** - 主菜单、设置、帮助、暂停菜单
+- 🎨 **视觉特效系统** - 击球粒子、得分动画、特效管理
+- ⚙️ **难度选择** - 简单、普通、困难三种难度
+- 🔧 **代码优化** - 面向对象的碰撞检测，模块化设计
+
+> 查看详细更新内容请阅读 **[UPDATE.md](UPDATE.md)**
 
 
 ## 1\. 项目简介 (Project Overview)
@@ -37,8 +47,11 @@ BadmintonProject/
 ├── main.py          # [入口] 游戏主循环、事件监听、状态渲染、胜负判定
 ├── sprites.py       # [模型] StickmanPlayer (玩家类) 和 Shuttlecock (羽毛球类)
 ├── settings.py      # [配置] 包含物理参数、颜色定义、界面尺寸、游戏规则常量
+├── menu.py          # [菜单] 主菜单、设置菜单、帮助菜单、暂停菜单
+├── effects.py       # [特效] 粒子系统、得分动画、击球特效
 ├── .gitignore       # [Git] 忽略缓存文件
-└── README.md        # [文档] 项目说明书
+├── README.md        # [文档] 项目说明书
+└── UPDATE.md        # [文档] v2.0 更新说明
 ```
 
 ## 4\. 快速开始 (Getting Started)
